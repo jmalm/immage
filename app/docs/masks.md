@@ -85,10 +85,10 @@ Select Object and the one-click AI tools (Subject, Background, Sky, People
 and the Landscape kinds) keep the model's soft edge, so hair, fur and
 foliage are not rounded into an outline. The mask is stored beside the photo
 in a `.dtdata` file, named like its XMP sidecar, which moves, copies and
-trashes with the photo. The outline you see over the photo is only a coarse
-guide; the mask itself is the stored pixels. **Feather** starts at 0 for
-these masks, because the edge is already soft, and adds a blur if you want
-more.
+trashes with the photo. The overlay shows the stored pixels—including soft
+hair, fur, and **Fit to Background** edges—rather than a coarse outline.
+**Feather** starts at 0 for these masks, because the edge is already soft, and
+adds a blur if you want more.
 
 If the photo's drive is not answering, the AI tool says so and does not make
 the mask; masks already made are kept. Depth Range is still made as an
@@ -122,13 +122,13 @@ Radial Gradient to keep the change on the subject alone.
 Each part of the mask is listed under it, with a **+** / **−** switch. Hover
 a part to show **×**, which deletes it.
 
-On the photo, drag a shape's handles: the center moves it, the edges size
-it, the arrow rotates it, and the outer ring sets its feather. The
-handles show while the pointer is over the photo, and step aside while it
-is over the panels, so the adjustment can be seen. A drag may run past the
-photo's edge into the empty canvas; on release a center or an end left off the
-photo snaps back to the nearest point on it. Drawing a shape or boxing an object
-works the same way.
+Drag a shape's handles to adjust it. Drag the center to move it, an edge
+handle to resize it, the arrow to rotate it, or the feather handle to
+adjust its feather. Handles stay visible over the photo and the empty
+canvas around it, so you can grab them beyond the photo border. Move the
+pointer over the panels to see the adjustment without the handles.
+If you drag the center of a **Radial Gradient** or **Linear Gradient**
+past the photo border, it snaps back to the border when you release it.
 
 ## The mask list
 

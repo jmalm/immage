@@ -20,6 +20,25 @@ check the result.
   libtiff read photos rather than memory-map them, so a network share
   dropping fails a read instead of killing the engine
   (`src/common/exif.cc`, `_open_read`; `src/imageio/imageio_tiff.c`).
+  The AgX module exposes its SDR pivot-picker calculation to the headless
+  engine (`src/iop/agx.c`, `immage_agx_pick_pivot`), samples the SDR curve,
+  and reads the metadata-based levels using the pinned Exposure accessor
+  (`src/iop/exposure.c`, `immage_effective_exposure`). Exposure exposes its
+  area mapping and automatic exposure calculations and camera highlight bias
+  to the headless engine.
+  Retouch exposes the existing CPU wavelet display
+  (`src/iop/retouch.c`, `immage_retouch_display_scale`) via a per-piece
+  setting on the diagnostic follower.
+  Tone equalizer exposes its existing luminance mask display and histogram
+  calculation (`src/iop/toneequal.c`) to the headless engine. Mask display
+  uses the CPU path on the diagnostic follower. Filmic RGB exposes the
+  pinned spline and scene picker calculations, and its CPU highlight
+  reconstruction mask for the diagnostic follower. Color equalizer exposes
+  its existing guided-filter diagnostic through the same CPU follower
+  (`src/iop/colorequal.c`, `immage_colorequal_display_mask`). Color balance RGB
+  takes the mask range and checkerboard settings from the diagnostic follower
+  and uses darktable's existing CPU mask compositing
+  (`src/iop/colorbalancergb.c`, `immage_colorbalancergb_display_mask`).
   Folder metadata, the tag check of raw loads
   (`dt_exif_img_check_additional_tags`) and the preview fallback of sized
   thumbnails also use `_read_metadata`: it grows TIFF prefixes while
@@ -272,3 +291,4 @@ These break silently, and are the reason this page has a checklist:
 | Date | darktable from → to | Breaks fixed | Time | Notes |
 | --- | --- | --- | --- | --- |
 | 2026-11-03 | master 2747ed2a0d → 879067695e | classic mask groups converted to flexi on load lost subtracted shapes on reopening: the engine builds and reads flexi groups; Windows lock check accepts `darktable-engine.exe` | | CPU renders byte-exact against unpatched target for previews, exports, masks, object masks and all 53 looks; [review](darktable-update-review.md) |
+| 2026-12-18 | master b06f8befde → d4a74f5c73 (5.8 RC) | `engine/checker.c` carries upstream's CIEDE2000 delta-E fix (hue wrap, `H_avg_prime`, `R_T`); `verify/look-compat.c` passes `needs_decoded` (pre-existing drift from a3c55eaa); the working tree had drifted from the committed patch (spektrafilm `G_MODULE_EXPORT` variant), re-synced to the patch's pragma form | | patch applies cleanly; `_mask_input_fits` retained (the cache-hit stale-roi premise still holds at d4a74f5c73); sliders smoke test passed and look-compat byte-exact on all scenarios incl. legacy AgX/sigmoid; integration suite: patched and unpatched builds at d4a74f5c73 fail the same 104/193 against the stored references (fixture/flag mismatch, not pin- or patch-caused) with identical per-test diff counts — the patch changes no rendering; `doc/man` po4a targets failed on this machine's missing perl `Pod::Parser` during the move (pre-existing environment gap, newly triggered by upstream's manpage edit; resolved by installing `perl-pod-parser`, full build now clean) |

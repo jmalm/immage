@@ -3,88 +3,332 @@
 The section for each version is the text of its release on GitHub, and
 what Immage's update banner shows under Release Notes.
 
+## 0.52.0
+
+Improvements
+
+- **Darktable 5.8 release candidate:** Immage now renders with darktable's
+  code from master d4a74f5c73, the 5.8 release candidate. Film simulations
+  through the arctic and athanor reflectance tables expose about 0.8 EV
+  brighter, matching darktable's corrected midgray, and OpenCL rendering is
+  more precise. Photos edited in this release need Immage 0.52 or later.
+- **White Balance:** The eyedropper stays active for repeated picks, shows an
+  approximate temperature beside the pointer, and uses a pipette pointer.
+  Click the picker again, click outside the photo, or press Esc to stop.
+  Thanks to @cjoliprsf (#152).
+- **Base curve:** Shape the tonal response by adding, moving and removing
+  curve points, and choose the interpolation method in Advanced mode.
+- **Import:** A new **Also copy to a backup folder** option under
+  **Destination** copies each imported photo to a second folder, such as
+  another drive, and checks that copy like the main one. If a backup copy
+  fails, the photo stays imported, and the summary lists the files that were
+  not backed up.
+- **Export presets:** Drag the presets under **My Presets** in the Export
+  dialog to put them in the order you want, or select one and press
+  **Alt+Up** or **Alt+Down**. Thanks to @cjoliprsf (#151).
+- **Export:** **Format** now also offers **AVIF**, **HEIF** and **OpenEXR**.
+  AVIF and HEIF take a quality and a bit depth of 8, 10 or 12 bit; HEIF files
+  use the `.heic` extension. OpenEXR writes 16 bit half float or 32 bit float.
+  The dialog lists only the formats and bit depths your copy of Immage can
+  write; some Linux builds cannot write HEIF, or only at 8 bit.
+- **RGB levels:** Pick black, gray and white points on the photo, or set
+  levels automatically from the whole photo or a selected area.
+- **Color harmonizer:** Adjust anchor and custom hues on the RYB wheel, pick
+  hues directly from the photo, preview harmony swatches, and run **Auto
+  detect** to fit a harmony rule to the photo.
+- **Graduated density:** Drag the gradient line and rotation handles directly
+  on the photo, and pick tint hue and saturation from the photo.
+- **Color calibration:** Adjust custom illuminant hue and chroma directly in
+  **CAT**, or pick an area on the photo to set the illuminant.
+- **Color correction:** Drag the shadow and highlight handles on the Lab a/b
+  grid, scroll to adjust saturation, or double-click a handle or the grid to
+  reset.
+- **Lowlight vision:** Drag the six-node transition curve to blend day and
+  night vision across tones, drag the bottom markers to reposition nodes along
+  the luminance axis, and scroll to resize the pull radius.
+- **Vignetting:** Expand an enabled **Vignetting** card in Advanced mode to
+  drag the center, inner/outer fall-off, midpoint, and aspect ratio handles
+  directly on the photo.
+- **Split-toning & Colorize:** Pick shadow, highlight, and tint colors from
+  color swatches or directly from the photo.
+- **Framing, Tone curve & RGB curve:** Pick border and frame line colors
+  from the photo in **Framing**, display sampled L/a/b or RGB markers on the
+  **Tone curve** and **RGB curve** graphs, and build an **RGB curve** from a
+  selected photo area (flat, positive with Ctrl+drag, or negative with
+  Shift+drag).
+- **Watermark, Color zones & Saturation curve:** Pick a color from the photo
+  in **Watermark**. In **Color zones**, sample photo LCh values onto the
+  curve graph, drag **Edit by area** with a scroll-adjustable brush radius, and
+  preview the active page's **Display selection** mask. In **Saturation
+  curve**, pick saturation values onto the graph, preview the saturation
+  mask, and adjust guided-filter **Protect near-neutrals** and **Protection
+  transition width** sliders.
+- **Color look up table, Contrast & texture & Color balance:** In
+  **Color look up table**, pick a color from the photo to select the nearest
+  patch, then Shift+click to replace a patch or add one. In **Contrast &
+  texture**, preview the coarse, medium and fine details and the low pass
+  result without changing the photo. In **Color balance**, choose **HSL**,
+  **RGBL** or both sliders, set hue and saturation for shadows, mid-tones and
+  highlights, pick factors, neutral grays and the contrast fulcrum from the
+  photo, and run **Optimize luma** and **Neutralize colors**.
+- **Tone equalizer:** Drag the curve in the **Advanced** tab to lighten or
+  darken a range of tones. **Curve smoothing** adjusts the transition into
+  neighboring tones. Use **Auto mask exposure** and **Auto mask contrast**
+  to fit the mask to the photo. The histogram behind the curve shows how
+  the mask spreads across the exposure bands. Turn on **Display exposure
+  mask** in **Masking** to see the mask beside the edited photo.
+- **Exposure:** Measure the lightness of a photo area or match it to a
+  target lightness. Compensate hidden camera exposure reductions when
+  highlight preservation is active.
+- **Filmic rgb:** View the contrast curve and linear, logarithmic or
+  dynamic range mapping, pick scene levels from areas of the photo or tune
+  them automatically, and preview the highlight reconstruction mask.
+- **Denoise (profiled):** Choose a measured noise profile for your camera
+  and ISO, or use the automatically matched or interpolated profile.
+- **Monochrome:** Drag the virtual color filter to choose which colors render
+  lighter in black and white, or pick a color from the photo. Scroll over
+  the filter to adjust its size.
+- **Color equalizer:** Drag a color point on the **Hue**, **Saturation** or
+  **Brightness** curve in **HSL / Color** or **B&W**. Pick a bright area
+  from the photo to set **White level** for brightness corrections, or
+  sample a color to see its hue range on the graph. Preview the adjustment
+  or its saturation weighting beside the photo while using the guided filter.
+- **Color balance rgb:** Pick grading colors, white and contrast gray from
+  the photo. The **Masks** tab graphs how shadows, midtones and highlights
+  overlap as you adjust their luminance ranges. Preview each mask beside the
+  photo with adjustable checker colors and size.
+- **AgX:** Select **Auto tune levels** in **Settings** to set the white and
+  black relative exposures together, or use **Read exposure** to calculate
+  them from the Exposure module and camera settings. See the tone mapping
+  curve as settings change, or pick a dark or bright area to set
+  either exposure individually. Pick a photo area to set the curve pivot
+  with or without matching the current curve’s brightness. Reset the color
+  primaries to Blender-like, Smooth or Unmodified, or copy the adjustments
+  into the reversal controls.
+- **Retouch:** In Advanced **Detail**, adjust the wavelet scale count and
+  merge point on an existing Retouch edit while keeping its shapes. Preview
+  individual detail layers or the residual in the Retouch card. Move existing
+  shapes between the original image, detail scales and residual, with undo.
+- **Unbreak input profile:** In Logarithmic mode, use **Auto tune levels**
+  to set middle gray, black and dynamic range in one step, or pick an area
+  of the photo for each level individually.
+- **Editing Presets:** Point at a preset in the **Editing Presets** list to
+  preview it on the open photo. Moving away restores your edit.
+- **Metadata:** With several photos selected in the Library, the **Metadata**
+  card now edits all of them. Title, Caption, Copyright, Creator and Lens
+  apply to every selected photo on Enter or when you click away, after a
+  confirmation dialog with a **Don't ask again** option. **Apply to N photos**
+  and **Remove location** set or clear the location of all of them, and the
+  star rating and color labels apply to all of them. A highlighted
+  **Editing N photos** banner above **Title** shows how many photos you are
+  editing. A field whose value differs between the photos shows **Mixed**,
+  and stays untouched unless you type in it. **Apply to selected** is gone. Thanks to @cjoliprsf (#144).
+- **Culling:** A new **Auto advance** button in the culling preview moves to
+  the next photo after a rating, color label, pick or reject key. It follows
+  the last arrow direction, stays on the last photo in Single view, and is off
+  until you turn it on. In Auto Cull Compare mode, it also steps through every
+  frame in the set after **K**, **X**, or **B**, and marks the set reviewed and
+  opens the next set when reaching the end.
+- **Culling:** A new **RAW / JPEG** switch (**Pair format**) in the culling
+  preview toolbar lets you switch between showing the RAW or JPEG file first
+  for RAW+JPEG pairs. Immage remembers your choice across sessions and falls
+  back to RAW for unpaired photos.
+- **Auto Cull:** The culling lightbox's **Single / Compare** switch is now a
+  **Splits** slider from **1** (Single view) to **6** panes side by side. In
+  look-alike sets, the **Best** frame stays anchored in the first pane while
+  remaining frames page beside or below it; click any pane or use the arrow keys
+  to make a photo active, and use the new **Full screen** button in the
+  lightbox toolbar to fill the screen.
+- **Compare:** In both editor Compare and Auto Cull Compare, dragging with the
+  middle mouse button now pans only the photo under the pointer without holding
+  Shift, while left-dragging continues to pan all panes in sync.
+- **Transform:** A new **Shear** slider in **Manual** slants the photo sideways,
+  to fix a skewed scan or a facade that still leans after keystone
+  correction. It is also in Crop's Transform controls and in Advanced mode's
+  **Rotate and perspective** card. Thanks to @cjoliprsf (#144).
+- **Straighten:** Drag with the right mouse button on the photo to draw a
+  straighten line, as holding ⇧ and dragging does.
+- **Tethering:** USB is now the default connection for OM SYSTEM cameras. On
+  Windows, **Preferences › Tethering** shows how to set up the WinUSB driver
+  the camera needs for USB, with a link to download Zadig.
+- **Library Index:** Hover a folder in the **Folders** card and click its
+  folder icon (with a **+**) — or right-click and choose **Add to Library
+  Index…** — to index it. Immage reads it once and keeps its folders, photo
+  counts and camera details, so you can look through it while its drive or NAS
+  is away. Monochrome folder icons show which folders are indexed whole or in
+  part, being indexed, not connected or indexed by Immage Accelerator, whose
+  folder joins by itself. Your photos are only read. Unindexed folders keep
+  the standard folder icon. Thanks to @ssarangi (#145) and the reporter in #143.
+- **Job notifications:** Finished exports and other background jobs show a
+  short notice that fades away. Any available follow-up action appears in
+  the notice.
+- **Find:** **All folders** also searches the Library Index, so Find lists
+  photos in folders you have never opened, and while their drive is away: by
+  file name, rating, label, keyword, camera, lens, exposure, date and the other
+  filters. Thanks to @ssarangi (#149).
+- **Statistics:** See which cameras, lenses, settings, hours and places you
+  shoot with, and which frames you keep. It opens in the grid's place: click a
+  folder to see only its photos, click any part of a chart to filter the page,
+  and open the matches in the grid. It counts your folders, the Library Index
+  and Immage Accelerator's folder without opening a photo. Open it from the
+  chart button between the layout toggle and the pin in the right-hand
+  Library panel, the **View** menu or a folder's menu. The idea for its two
+  week charts comes from [Immich Insights](https://github.com/laurinml/Immich-Insights).
+  Thanks to @ssarangi (#147).
+- **Window title:** The window's title names the open folder or photo.
+- **Segmented selectors:** Multi-option selectors in **Preferences**, **Export**,
+  **Print**, **Tethering**, and the editing panels now use a consistent row of
+  segmented buttons, replacing several short dropdown menus.
+- **Themes:** Improved contrast for hint text, slider tracks, off switches,
+  locked rows, and error, warning, and success states across all built-in
+  themes, with consistent keyboard focus rings and larger click targets on
+  small icons.
+- **Keyboard editing:** Sliders can now be reset with Backspace or Delete and
+  edited by typing with Enter (on the slider or its readout). Curve points can
+  be focused with Tab, moved with arrow keys (hold ⇧ for fine steps), and
+  removed with Backspace or Delete.
+
+Bug fixes
+
+- **Find:** Rating, capture date, and RAW filters restored from the saved
+  search now also apply to local folders after restarting Immage.
+- **Reset Photo** and **Start over** no longer leave an XMP sidecar behind when
+  it held only the edit. The sidecar stays when it also holds ratings, labels,
+  keywords or other metadata, or when the photo has virtual copies. Reported
+  by @cjoliprsf (#143).
+- **Color checker:** The delta-E values the checker reports now follow the
+  CIEDE2000 specification, matching darktable: hue angles wrap around
+  correctly, and the rotation term uses the average chroma of the prime
+  coordinates.
+- **Masks:** You can now grab shape handles that extend past the photo border
+  into the empty canvas.
+- After opening a photo from the Library grid, the Left and Right arrow
+  keys step from the photo you opened.
+- The editor’s 0–5 keys rate the open photo, including while cropping.
+- **Advanced sliders:** Typing a value now uses the same units as the number
+  shown, such as 60 for 60%. You can also type values past the ends of a
+  slider, up to the module's limit.
+- **Preferences:** The clickable area around each **?** help button now extends
+  evenly on every side, including its bottom and right edges.
+- **Advanced module tabs:** Long tab labels now wrap onto another row instead
+  of crowding or overlapping the neighboring tabs.
+- **Color calibration:** Typing a custom illuminant **Chroma** value in **CAT**
+  now reaches darktable's 300% hard maximum instead of stopping at the 100%
+  soft track.
+- **Lowlight vision:** The initial pull radius now matches darktable at
+  one-sixth of the graph width. Scrolling still resizes it.
+- **White Balance:** The picker’s pipette and temperature readout no longer
+  leave temporary traces as they move over the photo. Thanks to @cjoliprsf
+  (#152).
+- **Retouch:** Undoing a spot deletion and its preceding layer move restores
+  the same spot on its previous wavelet layer. Shape edits carry through
+  when you move the spot to a detail layer.
+- **Heal and Clone:** Keep the original shape of imported spots when you
+  edit another spot or change only opacity.
+- **AI Denoise:** The denoised DNG now carries over all edits from the RAW,
+  including **Lens Corrections**, orientation flips, drawn masks, and recent
+  adjustments such as Exposure. Before, lens corrections and flips were
+  omitted and some edits could be lost when saving or reopening the DNG.
+- **AI Denoise:** The denoised DNG of an Olympus, OM System or Fujifilm RAW,
+  or of a DNG, now keeps the lens correction recorded in the file. Before,
+  **Embedded metadata** in **Lens Corrections** found no data in the DNG,
+  and its distortion was left uncorrected.
+- **Compare:** When zoomed in, the right-hand photo now matches the open
+  photo's zoom, including at Fill. An unedited RAW was shown from its camera
+  preview at the wrong size. At **100%**, unedited RAWs in Compare and the
+  culling lightbox now show the full-resolution photo. Thanks to @J-GMann
+  (#143).
+- **Compare:** When the two photos differ in size, zooming now scales both
+  photos together from Fit so they stay the same size on screen instead of
+  shrinking or stalling the smaller photo. Thanks to @cjoliprsf (#143).
+- **Compare:** Panning a zoomed photo now keeps the left-hand photo inside its
+  frame instead of letting it slide past its edges into empty space. Thanks to
+  @J-GMann (#143).
+- **Culling:** In the culling preview, holding down **X** or a color label key
+  no longer switches the reject flag or label on and off repeatedly. One
+  press changes it once.
+- **Auto Cull:** Exiting a culling review with **Done** or **Discard review**
+  now expands the **Culling** card, matching **Keep review for later**. Opening
+  **Find** during or after a culling review now keeps the open folder and your
+  scroll position instead of switching back to a saved **All folders** scope
+  and jumping to the top.
+- **Lens Corrections:** **Other mounts** no longer lists lenses whose only
+  profile was measured on a smaller sensor than the photo's. Choosing one
+  corrected nothing. Thanks to @cjoliprsf (#143).
+- **Library view:** Clicking **Library view** in the tool rail (renamed from
+  **grid view**) or pressing **G** while **Crop** is open now discards any
+  unapplied crop and opens Library view instead of doing nothing. Thanks to
+  @cjoliprsf (#144).
+- **Library view:** Multi-selected thumbnails in the grid and filmstrip now
+  keep a clear tinted highlight background across all themes, and the active
+  photo keeps its full highlight when part of a multi-selection. Thanks to
+  @cjoliprsf (#143).
+- **Crop & Geometry:** Selecting **Crop & Geometry** in the tool rail, pressing
+  **R**, or choosing **Photo › Crop & Geometry** now works from Library view by
+  opening the selected or active photo directly in the crop tool, while still
+  closing Crop if Library view opens so Grid shortcuts keep working.
+- **Crop & Geometry:** The **Info Overlay** (**I**) now stays visible and
+  un-dimmed while cropping.
+- **Statistics:** Opening photos from an Immage Accelerator folder in the grid
+  now uses the Accelerator's thumbnails instead of rendering new ones from the
+  share.
+- **Statistics:** The **Back to Statistics** bar above the grid now has a close
+  button that returns to the folder you were viewing, matches the panel bar
+  styling, and is cleared when you select **Done** in Statistics.
+- **Masks:** The mask overlay for AI selections and **Fit to Background**
+  masks now shows the actual mask—including soft hair or fur edges and
+  background cutoff—even before you move an adjustment slider or refine the
+  mask. Before, it showed only the coarse outline guide until an adjustment
+  was made.
+- On Windows, the Tethering panel no longer flickers when Immage cannot open
+  the camera's USB connection.
+
 ## 0.51.0
 
 Improvements
 
-- **Auto Cull:** Choose General, Portrait, Wildlife or Landscape, each with its
-  own remembered settings, or the default **Quick cull**. Subject focus checks
-  sharpness on faces or the main subject, and Portrait rejects closed eyes and
-  downward glances. Photos with stars are kept, and AI Denoise DNGs follow
-  their RAW. Download the Faces, Select Subject and Eye state models from
-  Preferences › General; analysis stays on your device. Thanks to @ssarangi
-  (#129).
-- **Auto Cull review:** After a run, a bar over the grid says what Auto Cull
-  found and offers one next step: **Start review**. Check each set of
-  look-alikes in a side-by-side view with zoom, **Keep**, **Reject** and
-  **Make best**, and follow your progress along a strip of sets. Choose
-  **Reviewed →** or press Cmd+Enter (Ctrl+Enter) to move to the next set.
-  Blurry photos that are in no set are a last stop, where **Reject all
-  blurry** rejects them at once. **Blurry** and **Duplicates** chips in the
-  bar show only the photos rejected for that reason. The grid stays as it
-  was, the editing filmstrip shows photos without the review's badges,
-  **Apply…** shows the flags it will set, and you can keep a review for
-  later or discard it. Opening Find or switching to editing keeps the
-  review for later and returns the grid to its usual view. Pick a stack's
-  JPEG from its filename. Turn on **Learn from my reviews** (experimental) in
-  Preferences › General › Auto Cull to let Auto Cull learn which frames you
-  prefer. Thanks to @ssarangi (#130).
-- **Edit In:** Add PhotoCraft, Helicon Focus, Macro Studio, DxO PureRAW, or
-  your own editor, RAW preprocessor or focus stacker in Preferences › Plugins,
-  and set a default action. Edit a TIFF in PhotoCraft in place or as a copy,
-  or send several photos as layers. Results come back beside their originals.
-  Thanks to @mtomcal (#111, #135).
-- **Crop & Geometry:** Crop now includes Upright, perspective correction and
-  rotation. See pixel dimensions and the angle as you work, zoom while
-  cropping, turn off **Constrain crop** to crop freely, and switch the guides
-  between thirds and a 6×6 grid. Thanks to @cjoliprsf (#127, #131).
-- **RAW+JPEG crop:** A RAW shot at an in-camera aspect ratio, such as XPAN,
-  16:9 or 1:1, now opens with the crop of its JPEG. Change it in Crop &
-  Geometry, or turn it off in Preferences › New Photos.
-- **Editing Presets:** Save adjustments, darktable module presets and metadata
-  such as a lens name in one preset. Apply it to the open photo or to selected
-  photos, review them first, and undo the batch in one step. Thanks to
+- **Auto Cull:** Choose General, Portrait, Wildlife or Landscape, each with
+  its own settings, or the default **Quick cull**. Subject focus checks faces
+  or the main subject, and Portrait rejects closed eyes. Download the models
+  in Preferences › General; analysis stays on your device. Thanks to
+  @ssarangi (#129).
+- **Auto Cull review:** A bar over the grid shows what Auto Cull found and the
+  next step. Review each set of look-alikes side by side with **Keep**,
+  **Reject** and **Make best**, see what **Apply…** will flag, or keep the
+  review for later. **Learn from my reviews** (experimental) learns which
+  frames you prefer. Thanks to @ssarangi (#130).
+- **Edit In:** Send photos to PhotoCraft, Helicon Focus, Macro Studio, DxO
+  PureRAW or your own app from Preferences › Plugins. Results come back
+  beside their originals. Thanks to @mtomcal (#111, #135).
+- **Crop & Geometry:** Crop now includes Upright, perspective and rotation,
+  shows pixel size and angle, zooms while cropping and can crop freely. A RAW
+  shot at an in-camera aspect ratio, such as XPAN or 1:1, opens with its
+  JPEG's crop. Thanks to @cjoliprsf (#127, #131).
+- **Editing Presets:** Save adjustments, darktable module presets and
+  metadata in one preset. Apply it to selected photos, review them first and
+  undo the batch in one step. Thanks to @cjoliprsf (#132).
+- **Tethering:** The OM-1 Mark II works over USB on Linux, and experimentally
+  on Windows 11; other USB cameras work experimentally on macOS and Linux.
+  Shoot with a self-timer, intervals or bracketing, and frame with grids or a
+  photo overlay. Film scanning sessions convert and crop each new scan.
+- **Compare:** Both photos zoom and pan together. Hold Shift and middle-drag
+  to line up one photo. In the Library grid, press C to compare one or two
+  selected photos.
+- **Lens Corrections:** Lenses that Lensfun lists only for other mounts
+  appear under **Other mounts**, for adapted lenses or lenses with no profile
+  for your camera. Thanks to @cjoliprsf (#116).
+- **DNG and metadata:** Export edited photos as DNG. Apply a caption or lens
+  name to selected photos, and JPEG exports include the lens name. Thanks to
   @cjoliprsf (#132).
-- **Tethering:** The OM-1 Mark II works over USB on Linux, and other USB
-  cameras work experimentally on macOS and Linux. Windows 11 has an
-  experimental OM-1 Mark II USB mode. Shoot with a self-timer, intervals or
-  bracketing, and frame with grids, rotation, flipping or a library photo
-  overlay.
-- **Tethered film scanning:** Save a reference frame in a **Film scanning**
-  session, and later scans arrive converted and cropped.
-- **DNG:** Export edited photos as DNG. AI Denoise and HDR Merge save smaller,
-  compressed DNGs.
-- **Metadata:** Apply a caption or lens name to selected photos. JPEG exports
-  include the lens name and subject distance, and you can correct the lens
-  name in the Metadata card. Thanks to @cjoliprsf (#132).
-- **Panels:** Cards share one title row that folds with a click. The
-  Navigator's zoom buttons run Fit, Fill, 1:2, 1:1, 2:1, then a button that
-  zooms to 75%, 150%, 300% or 400% and remembers the last one you picked.
-  Right-click a saved filter in Collections to rename, update, move
-  or delete it. The Library grid gives the left panel's space to its cards:
-  the Navigator and History cards show only while editing. Thanks to
-  @cjoliprsf (#127) and @J-GMann (#136).
-- **Grid:** Right-click to rotate or flip selected photos, and group or
-  separate RAW+JPEG pairs with the new stacked-cards button.
-- **Simple adjustments:** Cmd+click (Ctrl+click) a Simple slider to jump to its
-  module in Advanced mode. Blacks now uses Exposure for new edits.
-- **AI Denoise for Immich photos:** Save a downloaded RAW with its edits to a
-  folder and denoise the copy. Thanks to @lexastrom for the report (#98).
-- **Compare:** Both photos zoom and pan together in the editor's Compare view
-  and in Auto Cull's review. To line up a subject that moved between two shots,
-  hold Shift and drag with the middle mouse button on one photo. The alignment
-  holds until either photo changes. In the Library grid, select one or two
-  photos and press C or the Compare button to compare them.
+- **Panels and grid:** Cards fold from one title row, the Navigator adds 2:1
+  and more zoom levels, and saved filters can be renamed and moved.
+  Right-click the grid to rotate or flip photos, and stack RAW+JPEG pairs.
+  Thanks to @cjoliprsf (#127) and @J-GMann (#136).
 - **Italian, Japanese and Portuguese:** Choose them in Preferences › General ›
   Language.
-- **Lens Corrections:** Lenses that Lensfun lists only for other mounts now
-  appear under **Other mounts** in the **Lens** menu. Choose one to correct a
-  lens used on an adapter, or one with no profile for your camera's mount.
-  The profile is used at your camera's crop factor, so it may be less accurate
-  at the corners. Thanks to @cjoliprsf (#116).
-- **Hold \ for Before:** The Before view now shows only while you hold the
-  backslash key, so you can no longer get stuck in it. It is labeled like the
-  Before and After views.
+- **Smaller additions:** Cmd+click (Ctrl+click) a Simple slider to open its
+  module in Advanced mode. Hold \ to see the Before view. AI Denoise works on
+  Immich photos. Thanks to @lexastrom for the report (#98).
 
 Performance
 
@@ -93,35 +337,25 @@ Performance
 
 Bug fixes
 
-- In Auto Cull's Compare, keeping the second photo of a set or making it the
-  best no longer leaves the right side empty. The other photo of the set stays
-  beside the best.
 - A photo opened from the file manager, the command line or by dragging opens
-  at once, without waiting for a large or network folder to load.
-- The Library grid keeps its scroll position after editing and after a
-  restart, and its thumbnails stay current through repeated rotations.
-- Star-rating shortcuts in the Grid work again after using Crop.
+  at once, without waiting for its folder to load.
 - Photos with masks open again after an engine restart, such as after sleep.
+- The Library grid keeps its scroll position, and thumbnails stay current
+  through repeated rotations.
 - Guided and Full Upright straighten skewed frames into rectangles. Thanks to
   @cjoliprsf for the report (#131).
-- Auto Cull's time remaining is more accurate.
-- Tethered live view shows setting changes made on the camera, and shutter
-  speed and ISO apply on an OM-1 Mark II over USB.
-- Panel focus keeps one card open per side in Library and Tethering, and Roll
-  calibration keeps the Negative panel open.
-- The left panel's pin stays at the top while its cards scroll, so it stays in
-  reach when panels auto-hide. Thanks to @cjoliprsf (#127).
-- Preset menus near the panel edge are no longer cut off. Thanks to
-  @cjoliprsf (#132).
-- Export and Preferences › Modules show translated labels, and Export's
-  caption controls fit their card without sideways scrolling. Thanks to
-  @J-GMann (#123).
+- Tethered live view shows changes made on the camera, and shutter speed and
+  ISO apply on an OM-1 Mark II over USB.
 - Lens Corrections always shows the correction method and says when Lensfun
   has no profile for your lens. Thanks to @cjoliprsf (#116).
-- In Advanced mode, B&W and Detail cards can be deleted again after being
-  re-added, and **Add module** opens them like other cards. Thanks to @J-GMann
-  (#128, #112).
-- PhotoCraft TIFF saves refresh the preview and details while Immage is open.
+- Panels keep one card open per side, the left panel's pin stays in reach,
+  and preset menus are no longer cut off. Thanks to @cjoliprsf (#127, #132).
+- Export and Preferences › Modules are fully translated, and Export's caption
+  controls fit their card. Thanks to @J-GMann (#123).
+- In Advanced mode, B&W and Detail cards can be deleted and opened again after
+  being re-added. Thanks to @J-GMann (#128, #112).
+- Star-rating shortcuts work after using Crop, PhotoCraft TIFF saves refresh
+  the preview, and Auto Cull's Compare and time remaining are more reliable.
 
 ## 0.50.1
 

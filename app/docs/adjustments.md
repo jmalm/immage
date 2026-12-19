@@ -157,8 +157,12 @@ for **B&W Mix**.
   again on top of it. For darktable's usual setup, choose Camera reference or
   check Prepare data for color calibration in the Advanced white balance card,
   or turn color calibration on.
-- The eyedropper (W) picks a neutral spot: click something that should be
-  gray. It refuses a clipped or black spot. Esc cancels.
+- The eyedropper (W) stays active for repeated picks: click something that
+  should be gray, see the result, then try another spot. An approximate
+  temperature follows the pointer, and the pointer becomes a pipette over the
+  photo. It refuses a clipped or black spot. If you change another setting while
+  a pick is still settling, the newer setting wins and the pick stops settling.
+  Click the eyedropper again, click outside the photo, or press Esc to stop.
 - The **WB** menu has **As Shot**, **Auto**, **Daylight**, **Cloudy**,
   **Shade**, **Tungsten**, **Fluorescent** and **Flash**.
 - **Auto** judges the light by the brightest unclipped parts of the photo.
@@ -394,6 +398,11 @@ background. You can keep editing; progress appears at the lower left. Select
 started, with Profiled Denoise Luminance and Color set to 0. The RAW is not
 changed. Run it again on the RAW to create `<name>_raw-denoise_1.dng`.
 
+The DNG keeps the lens correction data the camera recorded in the RAW, so
+**Embedded metadata** in **Lens Corrections** corrects it as it corrects the
+RAW. For Fujifilm RAWs, the DNG's correction can differ from the RAW's by
+about one pixel near the edges.
+
 To denoise a selection, select RAWs in the Library grid, right-click and
 choose **AI Denoise…**. Set one Amount for the selection. Immage processes
 photos one at a time and reports progress and failures; each DNG keeps its
@@ -498,9 +507,13 @@ used on an adapter.
 4. Choose **Auto** to go back to the lens matched from the file.
 
 Immage uses the profile with a generic camera of your camera's crop factor.
-A profile measured on a smaller sensor may be less accurate at the corners of
-a larger sensor. If lensfun has no generic camera near your crop factor,
-the lens cannot be used this way.
+**Other mounts** lists only lenses with a profile measured on a sensor the
+same size as yours or larger. A profile measured on a smaller sensor does not
+cover the corners of your photo, so lensfun does not apply it. For example, a
+lens measured only on APS-C is not listed for a full-frame photo. When lensfun
+has several profiles for the same lens, Immage lists the lens once and uses
+the profile that best fits your sensor. If lensfun has no generic camera near
+your crop factor, the lens cannot be used this way.
 
 **Hot Pixels** (raws only) replaces pixels much brighter than their
 neighbors, the stuck or hot pixels of long exposures and high ISO, with
@@ -535,7 +548,7 @@ darktable's line detection and fit from its rotate and perspective module:
   Escape to finish.
 - **Off**: removes the Upright correction.
 
-Auto, Level, Vertical and Full set the Manual sliders back to 0.
+Auto, Level, Vertical and Full set the Manual sliders, including **Shear**, back to 0.
 These modes also work on cropped photos and portraits, including photos turned
 upright by the camera's orientation metadata. Detection uses the available
 photo region; a photo without enough straight lines may still need Guided.
@@ -543,6 +556,10 @@ photo region; a photo without enough straight lines may still need Guided.
 **Manual** adjusts on top of Upright:
 
 - **Vertical** and **Horizontal**: correct converging lines.
+- **Shear**: slants the photo sideways along its vertical and horizontal
+  directions, from -100 to +100. Use it with **Vertical** or **Horizontal**
+  to fix a facade that leans after keystone correction, or a skewed scan. A
+  shear from an **Upright** mode stays; **Shear** adjusts on top of it.
 - **Rotate**: -45° to +45°.
 - **Aspect**: stretches the photo wider or taller, 0.5× to 2×.
 - **Constrain crop**: on by default, automatically trims empty edges pulled in
@@ -556,8 +573,8 @@ corrections and guides along with the crop.
 
 **Straighten**: press its button in **Crop & Geometry**, then drag along a
 line that should be level or upright. A signed angle beside the line shows the
-rotation you will apply when you release. Holding ⇧ and dragging on the photo
-does the same without the button. See [Crop](crop.md) for the complete crop
+rotation you will apply when you release. Holding ⇧ and dragging on the photo,
+or dragging with the right mouse button, does the same without the button. See [Crop](crop.md) for the complete crop
 workflow.
 
 ## Effects

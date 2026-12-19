@@ -119,10 +119,22 @@ jobs:
           node --test \
             verify/agx-profiles.test.mjs \
             verify/ai-packs.test.mjs \
+            verify/catalog-ui.test.mjs \
+            verify/stats-catalog.test.mjs \
+            verify/stats-degenerate.test.mjs \
+            verify/stats-exposure.test.mjs \
+            verify/stats-model.test.mjs \
+            verify/stats-places.test.mjs \
+            verify/stats-thumbs.test.mjs \
+            verify/stats-top.test.mjs \
+            verify/window-title.test.mjs \
+            verify/folder-tree.test.mjs \
+            verify/i18n-keys.test.mjs \
             verify/ai-mask-paste.test.mjs \
             verify/pixel-mask-page.test.mjs \
             verify/batch-reset.test.mjs \
             verify/blocking-commands.test.mjs \
+            verify/meta-batch.test.mjs \
             verify/chord-actions.test.mjs \
             verify/color-range.test.mjs \
             verify/locales.test.mjs \
@@ -152,6 +164,7 @@ jobs:
             verify/engine-commands.test.mjs \
             verify/engine-state.test.mjs \
             verify/export-format.test.mjs \
+            verify/export-presets-order.test.mjs \
             verify/file-menu.test.mjs \
             verify/filter-rejected.test.mjs \
             verify/find-model.test.mjs \

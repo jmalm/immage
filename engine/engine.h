@@ -255,6 +255,8 @@ typedef enum _stage_t
   _STAGE_RETOUCH,
   _STAGE_RETOUCH_IN,
   _STAGE_HSL_IN,
+  _STAGE_RGB_INPUT,
+  _STAGE_LAB_INPUT,
 } _stage_t;
 
 // lock order. every engine mutex has a rank; a thread takes locks in
@@ -417,6 +419,9 @@ gboolean wb_various_read(dt_iop_module_t *mod, const gboolean from_defaults, dou
 #define WB_ILLUMINANT_Y "wb_y"
 gboolean wb_illuminant_read(dt_iop_module_t *mod, const char *name, const gboolean from_defaults, double *num);
 void wb_illuminant_changed(dt_iop_module_t *mod, const char *name, const int previous);
+void wb_illuminant_custom_changed(dt_iop_module_t *mod);
+gboolean wb_channelmixerrgb_pick_xyz(dt_iop_module_t *mod, const float XYZ[3],
+                                    double *out_x, double *out_y, double *out_temp, char **err);
 gboolean wb_presets(JsonBuilder *b, char **err);
 // drives.c: drives that have stopped answering, held until their stuck read
 // returns. a drives_t is never freed. NULL is the system disk, never held
@@ -520,13 +525,15 @@ gboolean masks_mask(const char *name, JsonArray *shapes, char **err);
 void masks_repair_brushes(void);
 gboolean masks_combine(const char *name, JsonArray *members, JsonArray *ranges, char **err);
 void masks_add_num(JsonBuilder *b, const char *name, const double v);
-gboolean masks_spots_set(JsonArray *spots, char **err);
+gboolean masks_spots_set(JsonArray *spots, JsonArray *observed_form_ids, char **err);
 gboolean masks_spots_json(JsonBuilder *b, char **err);
 // the most fill and blur layers a photo holds, each a retouch instance
 #define MASKS_FILL_LAYERS 8
 dt_iop_module_t *masks_fill_instance(const int layer);
 gboolean masks_is_fill_instance(const dt_iop_module_t *m);
 void masks_retouch_layer(const int layer);
+gboolean masks_retouch_scales_json(JsonBuilder *b, dt_iop_module_t *m, char **err);
+gboolean masks_retouch_move(dt_iop_module_t *m, const char *id, double scale, char **err);
 gboolean masks_spots_enable(const gboolean on, char **err);
 gboolean masks_fill_set(JsonObject *req, JsonBuilder *b, char **err);
 gboolean masks_holds_hsl_settings(const char *op, const char *multi_name);
@@ -543,7 +550,37 @@ void masks_to_working(const _working_t *w, float *pts, const size_t n);
 void masks_blend_values(const _working_t *w, const float *rgb_in, float *Y, dt_aligned_pixel_t JzCzhz);
 gboolean masks_sample(const float x, const float y, JsonArray *box, const _stage_t stage, JsonBuilder *b,
                       char **err);
-gboolean masks_agx_auto(JsonBuilder *b, char **err);
+gboolean masks_exposure_pick(dt_iop_module_t *target, const float area[4], float lightness, JsonBuilder *b, char **err);
+gboolean masks_exposure_info(dt_iop_module_t *target, JsonBuilder *b, char **err);
+gboolean masks_rgblevels_pick(dt_iop_module_t *target, const float area[4], int channel, int mode, JsonBuilder *b, char **err);
+gboolean masks_filmic_pick(dt_iop_module_t *target, const float area[4], int mode, JsonBuilder *b, char **err);
+gboolean masks_agx_auto(dt_iop_module_t *target, const float area[4], gboolean pivot, JsonBuilder *b, char **err);
+gboolean masks_toneequal_auto(dt_iop_module_t *target, gboolean contrast, JsonBuilder *b, char **err);
+gboolean masks_toneequal_histogram(dt_iop_module_t *target, JsonBuilder *b, char **err);
+gboolean masks_profilegamma_auto(dt_iop_module_t *target, const char *field, const float area[4],
+                                 JsonBuilder *b, char **err);
+gboolean masks_colorbalance_pick(dt_iop_module_t *target, const float area[4], const char *field,
+                                 gboolean sample_hue, JsonBuilder *b, char **err);
+gboolean masks_colorequal_pick(dt_iop_module_t *target, const float area[4], gboolean hue, JsonBuilder *b, char **err);
+gboolean masks_colorharmonizer_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_colorharmonizer_auto(dt_iop_module_t *target, JsonBuilder *b, char **err);
+gboolean masks_graduatednd_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_splittoning_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_colorize_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_borders_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_watermark_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_tonecurve_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_rgbcurve_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_rgbcurve_set_values(dt_iop_module_t *target, const float area[4], int channel, int mode,
+                                   JsonBuilder *b, char **err);
+gboolean masks_colorzones_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_colorbalance_lgg_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_colorchecker_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_satcurvergb_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_graduatednd_points(dt_iop_module_t *target, const gboolean to_grad,
+                                  float a, float b_val, float c, float d, JsonBuilder *b, char **err);
+gboolean masks_channelmixerrgb_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
+gboolean masks_monochrome_pick(dt_iop_module_t *target, const float area[4], JsonBuilder *b, char **err);
 gboolean masks_upright(const char *mode, JsonArray *guides, const double aspect, JsonBuilder *b,
                        char **err);
 void masks_points(JsonArray *pts, const gboolean to_shown, JsonBuilder *b);
@@ -552,7 +589,7 @@ gboolean masks_range_map(JsonArray *ranges, const int width, const int height, c
                          const char *mask, const char *out, char **err);
 gboolean masks_zones(const int width, const int height, const float w, const _stage_t stage,
                      const char *out, JsonBuilder *b, char **err);
-gboolean masks_mask_map(const char *name, const char *op, int *width, int *height,
+gboolean masks_mask_map(const char *name, const char *op, const gboolean invert, int *width, int *height,
                         const double vscale, const int vx, const int vy, const char *out, char **err);
 gboolean masks_attach_mask(dt_iop_module_t *m, const char *name, const gboolean invert, char **err);
 
@@ -566,6 +603,7 @@ dt_imgid_t library_import(const char *path);
 gboolean library_is_snapshot(const dt_imgid_t imgid);
 dt_imgid_t library_snapshot(const dt_imgid_t imgid);
 void library_snapshot_remove(const dt_imgid_t snap);
+gboolean library_write_reset_sidecar(const dt_imgid_t imgid);
 extern const char *library_meta_keys[7][2];
 void library_register_lens_override(void);
 char *library_lens_override(dt_imgid_t imgid);
@@ -614,6 +652,7 @@ extern gint export_jobs;
 extern GMutex export_ai_load_lock;
 #endif
 void export_fonts(JsonBuilder *b);
+void export_formats(JsonBuilder *b);
 gboolean export_export(const dt_imgid_t imgid, JsonObject *req, char **err);
 extern GThreadPool *export_pool;
 gboolean export_hdr_merge(JsonObject *req, JsonBuilder *b, FILE *out, char **err);

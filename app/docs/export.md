@@ -26,6 +26,10 @@ things. Each section folds to a one-line summary.
   - **Save** keeps changes to the chosen preset; " (edited)" shows when it
     has some.
   - Double-click a preset to rename it; click its icon to choose another.
+  - Drag a preset up or down to change its order. A line shows where it will
+    land. Press **Esc** while dragging to cancel. You can also select a preset
+    and press **Alt+Up** or **Alt+Down** to move it one place. The built-in
+    presets stay where they are.
   - **Share** saves a preset as a file; **Import** reads one. Shared
     presets leave out your folder and album.
 
@@ -98,9 +102,17 @@ be called.
 
 ## Format & Size
 
-- **Format**: **JPEG**, **TIFF**, **PNG**, **WebP**, **JPEG XL** or **DNG**.
-- **Quality**: 10-100 (JPEG, WebP and JPEG XL). For JPEG XL, 100 is lossless.
-- **Bit depth**: 8 or 16 bit (TIFF and PNG), or 8, 10, 12 or 16 bit (JPEG XL).
+- **Format**: **JPEG**, **TIFF**, **PNG**, **WebP**, **JPEG XL**, **AVIF**,
+  **HEIF**, **OpenEXR** or **DNG**. HEIF files use the `.heic` extension.
+- **Quality**: 10-100 (JPEG, WebP, JPEG XL, AVIF and HEIF). For JPEG XL, 100
+  is lossless.
+- **Bit depth**: 8 or 16 bit (TIFF and PNG), 8, 10, 12 or 16 bit (JPEG XL),
+  8, 10 or 12 bit (AVIF and HEIF), or 16 bit half float or 32 bit float
+  (OpenEXR, which has no Quality setting).
+  AVIF, HEIF and OpenEXR, and some bit depths, appear only when your system
+  can write them. If HEIF is missing, or offers only 8 bit, your system has no
+  encoder for the higher depths. A saved choice that is not available shows as
+  JPEG.
 - **Size**: **Original size**, **Fit long edge to…** a number of pixels,
   **Fixed canvas…**, or **AI upscale 2×** / **4×**.
 - **Color space**: **sRGB**, **Adobe RGB (1998)**, **Display P3** or
@@ -193,5 +205,5 @@ With several photos selected, the dialog starts at **Selected**.
    to stop after the current photo. The export uses each photo's edit as it was
    when you started, even if you keep editing.
 
-When export finishes, the message reports the result. It fades after 15 seconds;
-click it or choose **OK** to dismiss it sooner.
+When export finishes, the message reports the result. It fades after 15 seconds.
+Click the message to dismiss it sooner.

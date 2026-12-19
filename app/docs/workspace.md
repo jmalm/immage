@@ -15,7 +15,7 @@ open photo.
 | Button | What it opens |
 | --- | --- |
 | **Import** | the importer (⇧⌘I). See [Import](import.md). |
-| **Library** | the grid view of the folder (G); click again to return to the filmstrip. In the grid, the right sidebar shows Library with Culling and Find. See [Library](library.md). |
+| **Library view** | the grid view of the folder (G); click again to return to the filmstrip. In the grid, the right sidebar shows Library with Culling and Find. See [Library](library.md). |
 | **Adjustments** | the develop panels. See [Adjustments](adjustments.md). |
 | **Crop & Geometry** | the crop tool (R); a second click applies it. See [Crop & Geometry](crop.md). |
 | **Masks** | local adjustments. See [Masks](masks.md). |
@@ -41,7 +41,7 @@ Hover over the dot or focus the button to see which adjustments.
 | --- | --- |
 | **Metadata** | Read camera settings and edit titles, captions, ratings, and labels. |
 | **Keywording** | Read or change keywords. |
-| **Folders** | Open folders you added. |
+| **Folders** | Open folders you added, and put them in the [Library Index](library-index.md). |
 | **Collections** | Open saved filters and Immich albums. |
 | **History** | Review edit steps. |
 
@@ -112,8 +112,10 @@ Zoom both photos together to check the same detail in each.
    zoom together, and each stays in its own half of the screen.
 3. Drag a zoomed photo to pan. Both photos move together.
 
-Fit shows each photo in its own half. 100% shows each photo at its own
-100%. The right photo sharpens to full resolution shortly after you zoom in.
+Fit shows each photo in its own half. If the photos have the same pixel size,
+100% shows both at 100%. If they have different pixel sizes, both photos zoom
+together by the same factor from Fit so they stay the same size on screen. The
+right photo sharpens to full resolution shortly after you zoom in.
 
 ### Line up a subject that moved
 
@@ -121,9 +123,9 @@ Move only one photo so its subject sits in the same place as in the other
 photo. Use this when the camera moved a little between the two shots.
 
 1. Zoom in on both photos, as in the task above.
-2. Hold **Shift** and drag with the middle mouse button on the photo you
-   want to move. Without a middle button, hold **Shift** and **Space**, then
-   drag with the left button.
+2. Drag with the middle mouse button on the photo you want to move. Without
+   a middle button, hold **Shift** and **Space**, then drag with the left
+   button.
 3. Check that the subject is in the same place in both halves.
 
 After you line up, zooming and panning keep the two photos lined up on that

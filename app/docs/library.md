@@ -3,6 +3,8 @@
 Browse folders in the grid or filmstrip, then rate, label, keyword, edit, and
 organize photos. Immage does not copy files when you add a folder. Ratings,
 labels, and keywords are saved in XMP sidecars beside writable photos.
+The optional [Library Index](library-index.md) keeps what Immage reads from folders you
+add to it, so they can be browsed while their drive is away.
 
 Start with [Folders](#folders) to add a location, [Find](#find) to search, or
 [Moving and copying photos](#moving-and-copying-photos) to organize files.
@@ -45,12 +47,12 @@ show or hide subfolders. **Include subfolders** is off by default. Use the
 refresh button after adding files outside Immage.
 
 Right-click a folder for **New Folder…**, **Show in Finder** (Explorer on
-Windows, the file manager on Linux), or **Remove from List**. New folders are
-created on disk. Hover a folder and select **×** to remove it from the list;
-files remain on disk. Removing a subfolder also excludes it from
-**Include subfolders**. Remove all listed folders on a drive by hovering its
-heading, selecting **×** and confirming. You can rename a network share's heading by
-double-clicking its name or address.
+Windows, the file manager on Linux), **Add to Library Index…** (see
+[Library Index](library-index.md)), or **Remove from List** (files remain on
+disk). New folders are created on disk. Removing a subfolder also excludes it
+from **Include subfolders**. Remove all listed folders on a drive by hovering
+its heading, selecting **×** and confirming. You can rename a network share's
+heading by double-clicking its name or address.
 
 Drive headings distinguish folders with the same name. Offline folders stay
 listed and dimmed. Folders mapped to Immich or Immage Accelerator count as
@@ -370,7 +372,8 @@ requires its optional model; filename and metadata searches do not.
 ### Search and filters
 
 Type in Find's search box; results update after a short pause or when you press
-Enter. Set **Search in** to **This folder** or **All folders**. With Immich
+Enter. Set **Search in** to **This folder** or **All folders**, which includes
+the folders of the [Library Index](library-index.md#find). With Immich
 configured, **Immich** and **Both** are also available. Choose a library in the
 **Immich library** picker. The Analysis icon shows local Smart search progress
 and pauses/resumes background analysis.
@@ -384,6 +387,8 @@ and pauses/resumes background analysis.
 
 Select a filter row to open its choices. Active filters apply immediately and
 show **✕** to clear that filter. The reset button clears the words and filters.
+Rating, capture date, and RAW filters also continue to apply to local folders
+after you restart Immage.
 In **Both**, local-only fields (such as Camera body and Exposure) exclude
 Immich results; Immich-only fields (People, Albums, Favorites, Place) exclude
 local results. The row explains when a filter applies to only one source.
@@ -633,7 +638,9 @@ Right-click a photo, or a selection, for:
   flip horizontal, or flip vertical across a photo or selection. Thumbnails
   refresh after each transform.
 - **Reset Photo** / **Reset N Photos…**, in the grid when at least one selected
-  photo is edited. Confirm to discard the selected photos’ edits. Check
+  photo is edited. Confirm to discard the selected photos’ edits. Ratings,
+  labels and keywords are kept, and an XMP sidecar that held only the edit is
+  [removed](history-and-sync.md#start-over). Check
   **Don’t show this confirmation again** before choosing **Reset** to skip
   future prompts here and in Adjustments. Unedited photos are ignored and
   the item does not appear when none are edited.
@@ -665,16 +672,32 @@ The **Metadata** card shows the open photo's:
 - what the camera recorded: capture date, dimensions, focal length,
   aperture, shutter speed, ISO, exposure bias, flash, lens, camera and more
 
-### Apply a caption to selected photos
+### Edit metadata for several photos
 
-Set the same caption on several local photos in the Library.
+Set the same title, caption, copyright, creator, lens name, location, rating
+or color label on several local photos at once.
 
 1. In the Library grid, select local photos and open the **Metadata** card.
-2. Type the caption in **Caption**, then choose **Apply to selected** or press
-   Enter. The button shows how many photos are selected for the action. The
-   action includes the photo shown in the Metadata card, even when its caption
-   already matches. Leaving the field without applying does not change the
-   selection.
+   The card shows a highlighted **Editing N photos** notice above **Title**.
+2. Type in a text or **Lens** field, then press Enter or click away. Esc puts
+   back what was there.
+3. Confirm the change in the dialog to save it to every selected photo, or
+   select **Cancel** to put back the previous value. Select **Don't ask again**
+   to apply future batch text, lens and location edits without prompting.
+4. Click a star or a color label to set it on every selected photo. A star
+   that every selected photo already shows clears the rating. A color label
+   that every selected photo has is removed from all of them; otherwise it is
+   added to all of them.
+5. To set a location, enter coordinates or place the pin under **Location**,
+   then select **Apply to N photos**. **Remove location** clears the location
+   on every selected photo. Both ask for confirmation first, as the text
+   fields do.
+
+If the selected photos have different values in a field, the field is empty
+and shows **Mixed**. Leaving the field unchanged keeps each photo's own value.
+Type in the field to replace every photo's value. The stars and labels show
+only what all selected photos share. **Location** shows **Mixed** when the
+photos have different locations, or when only some of them have one.
 
 ### Name a lens for JPEG export
 
@@ -682,9 +705,9 @@ Give a manual lens a name or correct the name that appears in exported JPEGs.
 
 1. In the Library grid, select one or more local photos and open the
    **Metadata** card.
-2. Enter the lens name in **Lens**, then press Enter or choose
-   **Apply to selected** when it appears. Clear the field and apply to restore
-   the detected name, if available.
+2. Enter the lens name in **Lens**, then press Enter or click away. With
+   several photos selected, confirm the dialog to save the name to all of
+   them. Clear the field to restore the detected name, if available.
 3. Export a JPEG with **Camera and lens** enabled to include the name.
 
 Immage saves your entry to the XMP sidecar. Lens Corrections continues to use
@@ -712,7 +735,9 @@ coordinates to the photo's XMP sidecar. Moving a location clears the old altitud
 **Remove location** clears GPS coordinates
 and altitude in Immage without changing the original photo. An Immage XMP marker
 keeps removed camera GPS from returning on reopen; other photo software may
-still show GPS embedded in the original.
+still show GPS embedded in the original. To set or remove the location of
+several photos at once, see
+[Edit metadata for several photos](#edit-metadata-for-several-photos).
 
 Preferences and other dialogs open above the expanded map. Close a dialog
 before using Escape to collapse the map.
@@ -845,28 +870,34 @@ The review bar above the grid shows where you are and what to do next.
    count, when it appears, lists notes about the run. Nothing changes on your
    photos until you apply.
 2. Select **Start review**. The culling lightbox opens in **Compare** on the
-   first set. The set's Best frame is on the left and a suggested reject is on
-   the right. When the set has no suggested rejects, another photo of the set
-   is on the right, marked **Keep**.
-3. Choose **Keep**, **Reject**, or **Make best** for the photo on the right.
-   Press **K**, **X**, or **B** instead if you prefer. Step through the
-   suggested rejects with the arrow keys.
+   first set (2 splits by default). Drag the **Splits** slider in the top-right
+   toolbar from **1** (Single view) up to **6** to view up to six photos side
+   by side. In a set, the **Best** frame stays in the first pane and the other
+   frames page beside or below it.
+3. Click any pane (or step through every frame of the set with the left and right
+   arrow keys) to make that photo active; the active pane has a highlighted
+   border. Click the active pane to toggle Fit and **100%** zoom, or use
+   **Keep**, **Reject**, or **Make best** (**K**, **X**, or **B**) on any
+   pane. The keyboard shortcuts and inspector act on the active photo.
+   Select **Full screen** in the top-right toolbar to expand the lightbox to
+   fill the screen.
 4. Select **Reviewed →** (**Ctrl+Enter**, or **Cmd+Enter** on Mac) to mark
    the set as checked and open the next set that is not checked.
 5. If Auto Cull rejected photos for blur that are not in any set, the last
-   stop is **Blurry photos**. Step through them with the arrow keys and
-   choose **Keep** or **Reject** for each. Select **Reject all blurry** to
-   reject every one at once. Select **Checked, back to grid** to mark the stop
-   checked and close the lightbox. Without blurry photos, the lightbox closes
-   after the last set.
+   stop is **Blurry photos**. At **2** splits, the active blurry photo sits
+   beside the nearest kept frame; at **3** to **6** splits, blurry photos page
+   together. Step through them with the arrow keys and choose **Keep** or
+   **Reject** for each. Select **Reject all blurry** to reject every one at
+   once. Select **Checked, back to grid** to mark the stop checked and close
+   the lightbox. Without blurry photos, the lightbox closes after the last set.
 6. When every set and the blurry photos are checked, the bar shows the photos to reject and to keep. Select **Apply…**. The dialog lists the flags Apply will set. Choose the
    rating and color for highlights, then select **Apply**.
 
-In Compare, both photos zoom and pan together, as in the editor's Compare
+In Compare, all displayed panes zoom and pan together, as in the editor's Compare
 (see [Compare two photos up close](workspace.md#compare-two-photos-up-close)).
-To line up a subject that moved between the two shots, hold **Shift** and
-drag with the middle mouse button on one photo. See
-[Line up a subject that moved](workspace.md#line-up-a-subject-that-moved).
+To line up a subject that moved between shots, drag with the middle mouse
+button (or hold **Shift + Space** and drag) on one pane. See [Line up a
+subject that moved](workspace.md#line-up-a-subject-that-moved).
 
 The segments in the bar, and in the lightbox, show one set each. The wider
 last segment, when there is one, is **Blurry photos**. A filled segment is a
@@ -912,16 +943,18 @@ close the lightbox. These choices change Auto Cull's suggestion, not the
 photo's Pick or Reject flags. Changing set membership or the Best frame clears
 the checked mark.
 
-Select **X** at the right of the bar to close the review. **Keep review for
-later** closes it and keeps your changes; open the Culling card and select
-**Resume review** to continue. **Discard review** closes it and forgets it,
-so it does not return when you reopen the folder. Your photos are not changed
-by either choice, and a discarded review that was already applied keeps its
-flags.
+Select **X** at the right of the bar to close the review, or **Done** after
+applying. Closing the review expands the **Culling** card. **Keep review for
+later** closes it and keeps your changes; select **Resume review** in the
+Culling card to continue. **Discard review** closes it and forgets it, so it
+does not return when you reopen the folder. Your photos are not changed by
+either choice, and a discarded review that was already applied keeps its flags.
 
-Opening the **Find** card or switching to editing also closes the review, as
-**Keep review for later** does. The grid returns to the view you had before
-the review. Open the Culling card and select **Resume review** to continue.
+Opening the **Find** card during or after a review keeps the open folder and
+returns the grid to the position you had before the review. Opening **Find** or
+switching to editing during a review also closes the review, as **Keep review
+for later** does. Open the Culling card and select **Resume review** to
+continue.
 
 Your changes carry into a later cull of the same folder when the photos still
 match. Apply writes Reject flags and the chosen highlight rating and label. It
@@ -993,6 +1026,12 @@ and select its JPEG, AI Denoise DNG or another companion. In **Compare**,
 each pane has its own filename menu when it shows a stack. **Keep** and
 **Reject** apply to the whole stack during Auto Cull review.
 
+When a folder contains RAW+JPEG or RAW+HEIF pairs, the culling preview
+toolbar shows a **RAW** / **JPEG** switch (**Pair format**) to show the RAW or
+JPEG file first in pairs. Immage remembers your choice across sessions. Solo RAW
+photos still show the RAW file, and the filename menu above a photo can still
+override that photo on its own.
+
 The grid selection is preserved. The lightbox bottom bar has the same star icons
 and color swatches as the main grid bar. Click a star to rate (click the same
 star again to clear), or click a swatch to toggle that color label. Rating
@@ -1015,8 +1054,9 @@ works like the editor’s. Fit is in the middle, with smaller sizes to the left
 and up to **400%** to the right. Double-click the zoom control to toggle Fit
 and **100%**.
 Drag to pan while zoomed (holding **Space** works too); a drag does not toggle
-zoom, only a click without moving does. Embedded detail is limited to the camera preview's native
-resolution. Double-click opens the displayed photo in the editor.
+zoom, only a click without moving does. For an unedited RAW, **100%** uses the camera's embedded
+preview only when that preview has the full resolution of the photo. Otherwise Immage renders the
+RAW, which can take a moment. Double-click opens the displayed photo in the editor.
 
 The tag icon opens **Keywords** (also available with **K**), and the sliders
 icon opens the photo in the editor.
@@ -1027,6 +1067,31 @@ previews for edited RAWs in Fit, including during read-ahead. The toggle
 starts off when you open the Library grid. If a camera preview is unavailable,
 Fit shows the edited render. **100%** still shows the edited image. Your saved
 edits and ratings are unaffected.
+
+### Move on after a rating
+
+Turn on **Auto advance** with the skip icon in the lightbox toolbar to go to the
+next photo after each decision.
+
+1. Open a photo in the culling preview and select **Auto advance**. The icon
+   is highlighted when the option is on.
+2. Press a star rating key (**0** to **5**), a color label key (**6** to **9**),
+   **P** to pick or **X** to reject. Immage applies the change and shows the
+   next photo.
+
+The next photo follows the last arrow key you pressed: after **Right arrow**
+it is the following photo, after **Left arrow** the previous one. At the end
+of the list the preview stays on the same photo. When you review an Auto Cull
+by set, the preview also stays at the end of the set and does not move on to
+the next set, as the arrow keys do. A rating key moves on even when the photo
+already has that rating, so you can confirm a rating and continue. Clicking
+the stars or the reject button does not move on, and neither does holding a
+key down.
+In **Compare**, Auto advance also steps through every frame in the set or blurry
+stop after **K**, **X**, **B**, a rating, a color label, or **P**. After the
+last frame going forward, it marks the set **Reviewed** and opens the next
+unreviewed set. Auto advance is off until you turn it on, and Immage remembers
+your choice.
 
 The existing grid thumbnail appears immediately at Fit size while a larger preview loads,
 so sharper pixels do not make the photo grow. Nearby screen previews stay in memory

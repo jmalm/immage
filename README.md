@@ -44,11 +44,17 @@ and Linux. **All builds are alpha; bugs are expected.**
   photos from the [grid's photo menu](app/docs/library.md). Immage remembers
   the last folder and grid position between launches. Import supports
   autocomplete for folder and file name templates and manual marks for photos
-  you already imported. Manual marks reuse current file hashes when available. On Linux,
+  you already imported, and can copy each photo to a second backup folder
+  while importing. Manual marks reuse current file hashes when available. On Linux,
   supported USB cameras appear automatically as import sources through GVfs. The
   [Metadata panel](app/docs/library.md#metadata) shows camera settings and lets
   you edit photo details, including the lens name written to JPEG exports.
   JPEG exports can also include the subject distance recorded by your camera.
+- **See how you shoot** in [Statistics](app/docs/statistics.md): your cameras,
+  lenses, settings, hours and places, and your top images, over your folders
+  and the Library Index, all read on your computer. Open Statistics from the
+  chart button in the right-hand Library panel. Add folders to the Library
+  Index from the **Folders** card.
 - **Cull faster** with [Auto Cull](app/docs/library.md#auto-cull): it measures the
   photos in the grid, groups look-alikes, and proposes keepers and rejects to
   review, change by hand (mark sets reviewed, move frames, merge or split sets,
@@ -102,9 +108,24 @@ and Linux. **All builds are alpha; bugs are expected.**
 
 Your originals stay untouched. Edits are saved automatically in XMP sidecars
 beside your photos. Simple mode offers a selected set of darktable’s tools in a
-fixed workflow, and Advanced mode adds darktable’s own modules; photographers
-who need every pipeline control can continue editing in a compatible version of
-darktable.
+fixed workflow. Advanced mode adds darktable’s own modules, including a Tone
+equalizer curve with an exposure histogram and mask preview, and Color
+equalizer curves for hue,
+saturation and brightness. Sample the photo to set the white level or
+locate a hue range on the graph. Preview guided-filter adjustments and
+saturation weighting beside the photo. Color balance rgb can sample grading colors
+and tonal references from the photo, graph the luminance ranges and preview
+shadows, midtones and highlights masks beside the photo. AgX can set exposure
+levels and the curve pivot from areas of the photo, display the tone mapping
+curve and reset its color primaries. Base curve includes an editable point curve. RGB levels offers photo point pickers and automatic levels. Filmic rgb can graph its tone curve,
+show how scene exposure maps to display levels, sample scene levels and
+preview the highlight reconstruction mask. Exposure can measure or match the
+lightness of a selected photo area. In Technical, Unbreak input profile can
+set logarithmic levels from areas of the photo. In Detail, you can adjust and
+preview wavelet scales, move existing Retouch shapes between layers, and
+select camera noise profiles in Denoise (profiled).
+Photographers who need every pipeline
+control can continue editing in a compatible version of darktable.
 
 **Using darktable already?** Try Immage on copies first. Immage 0.50.1 uses
 darktable development revision `b06f8befde`, and stable releases may not read its newer
